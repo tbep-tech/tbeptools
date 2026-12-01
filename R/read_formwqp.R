@@ -205,7 +205,8 @@ read_formwqp <- function(res, sta, org, type, trace = F){
           "LM4", "LM5", "LM6", "MC1", "MC2", "MM", "MR1", "MR2", "MS01",
           "MS02", "MY01", "MY02A", "MY04", "PP1", "SC1", "TS1", "TS2",
           "TS3", "TS4", "TS5", "TS6", "TS7", "UM1", "UM2", "UM3", "UM4",
-          "WC1"),
+          "WC1", "NSC1", "RSS4", "YCC1", "YCC2", "YGC1", "YNBR3", "YNBR4",
+          "YNSC2", "YRSS1"),
         area = c("Lower Tampa Bay", "Bowlees Creek", "Bowlees Creek",
           "Bowlees Creek", "Big Slough", "Big Slough", "Braden River",
           "Braden River", "Braden River", "Bud Slough", "Curiosity Creek",
@@ -218,7 +219,9 @@ read_formwqp <- function(res, sta, org, type, trace = F){
           "Myakka River", "Piney Point Creek", "Sugarhouse Creek", "Rattlesnake Slough",
           "Cedar Creek", "Cooper Creek", "Cooper Creek", "Hickory Hammock Creek",
           "Braden River", "Nonsense Creek", "Lower Manatee River", "Lake Manatee",
-          "Gilley Creek", "Upper Manatee River", "Williams Creek"),
+          "Gilley Creek", "Upper Manatee River", "Williams Creek", "Nonsense Creek",
+          "Rattlesnake Slough", "Cedar Creek", "Cedar Creek", "Gilley Creek",
+          "Braden River", "Braden River", "Nonsense Creek", "Rattlesnake Slough"),
         areacmb = c("Lower Tampa Bay",
           "Bowlees Creek", "Bowlees Creek", "Bowlees Creek", "Big Slough",
           "Big Slough", "Braden River", "Braden River", "Braden River",
@@ -232,7 +235,9 @@ read_formwqp <- function(res, sta, org, type, trace = F){
           "Braden River", "Braden River", "Braden River", "Braden River",
           "Braden River", "Braden River", "Braden River", "Braden River",
           "Manatee River", "Manatee River", "Manatee River", "Manatee River",
-          "Braden River")
+          "Braden River", "Braden River", "Braden River", "Braden River",
+          "Braden River", "Manatee River", "Braden River", "Braden River",
+          "Braden River", "Braden River")
         )
 
     # areas from sta object, nothing to combine
@@ -332,8 +337,10 @@ read_formwqp <- function(res, sta, org, type, trace = F){
       dplyr::select(-area) %>%
       dplyr::rename(area = areacmb)
 
-    if(any(is.na(out$area)))
-      stop('Missing area information for FIB stations')
+    if(any(is.na(out$area))){
+      misssta <- sort(unique(out$station[is.na(out$area)]))
+      stop('Missing area information for FIB stations: ', paste(misssta, collapse = ', '))
+    }
 
   }
 
