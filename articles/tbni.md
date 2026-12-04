@@ -391,7 +391,7 @@ and continuous scores in the bottom plot.
 ``` r
 
 p1 <- show_tbnimatrix(tbniscr, txtsz = NULL, rev = TRUE, position = 'bottom') +
-  scale_y_continuous(expand = c(0,0), breaks = c(1998:2020)) +
+  scale_y_continuous(expand = c(0,0), breaks = unique(tbniscr$Year)) +
   coord_flip() +
   theme(axis.text.x = element_blank())
 

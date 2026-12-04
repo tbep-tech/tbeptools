@@ -300,7 +300,7 @@ util_importwqwa('sampling-locations', waterbodyId = 20005)
 
 # waterbodies
 util_importwqwa('waterbodies')
-#> # A tibble: 12,746 × 7
+#> # A tibble: 12,759 × 7
 #>         id name              type  surfArea_Acres riverLength_Ft county altNames
 #>      <int> <chr>             <chr>          <dbl>          <int> <chr>  <chr>   
 #>  1    5963 149th Ave (04-08) Lake            3.09              0 Hills… NA      
@@ -311,9 +311,9 @@ util_importwqwa('waterbodies')
 #>  6   18969 19th Street Pond  Lake            0.28              0 Saras… Pond CD…
 #>  7   20200 22nd Street Pond  Lake            4.44              0 Hills… NA      
 #>  8   18770 23rd Street Pond  Lake            0.38              0 Saras… NA      
-#>  9 2003898 42-Foot Canal     River           0.19          37507 Hendry C-4 Can…
+#>  9 2003898 42-Foot Canal     River           0.19          37507 Glades C-4 Can…
 #> 10     972 45th Ave NE Canal River          NA              5318 Pinel… NA      
-#> # ℹ 12,736 more rows
+#> # ℹ 12,749 more rows
 ```
 
 The
