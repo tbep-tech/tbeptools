@@ -248,7 +248,7 @@ parameters, sampling stations, and waterbodies.
 
 # data sources
 util_importwqwa('dataSources')
-#> # A tibble: 513 × 4
+#> # A tibble: 514 × 4
 #>    dataSource              description                     name  fullMetadataUrl
 #>    <chr>                   <chr>                           <chr> <chr>          
 #>  1 21FLPOLK_WQ             "Polk County Natural Resources… Polk… NA             
@@ -261,7 +261,7 @@ util_importwqwa('dataSources')
 #>  8 CCHMN_CAPECORAL         "This dataset is used for Wate… CCHM… NA             
 #>  9 CCHMN_LEE               "This dataset is used for Wate… CCHM… NA             
 #> 10 CCHMN_SWFWMD            "This dataset is used for Wate… CCHM… NA             
-#> # ℹ 503 more rows
+#> # ℹ 504 more rows
 
 # parameters
 util_importwqwa('parameters')
@@ -341,7 +341,7 @@ read_importwqwa(dataSource = 'WIN_21FLPDEM', parameter = 'Chla_ugl',
 #>  5 WIN_21FLPDEM 18-06     18-06           27.97196562    -82.78145490   
 #>  6 WIN_21FLPDEM 53-06     53-06           28.10642699    -82.77355400   
 #>  7 WIN_21FLPDEM 10-02     10-02           28.04694745    -82.75892469   
-#>  8 WIN_21FLPDEM 27-08     27-08           27.89148857    -82.82486245   
+#>  8 WIN_21FLPDEM 27-01     27-01           27.90352311    -82.82249120   
 #>  9 WIN_21FLPDEM 17-03     17-03           27.94098330    -82.80113945   
 #> 10 WIN_21FLPDEM 17-01     17-01           27.94392097    -82.80598073   
 #> # ℹ 18 more rows
